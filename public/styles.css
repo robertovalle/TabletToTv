@@ -31,3 +31,22 @@ video { display: block; width: 100%; aspect-ratio: 16/9; max-height: 320px; back
 .help summary { cursor: pointer; font-weight: 650; } .help ul { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; } .help li { margin: 6px 0; }
 footer { color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; padding: 8px; }
 @media (max-width: 390px) { .shell { width: calc(100% - 20px); padding-top: 22px; } .card { padding: 16px; } .input-row button { padding-left: 10px; padding-right: 10px; } }
+
+.format-label { margin-top: 14px; }
+select { width: 100%; background: #101722; border: 1px solid #46586a; color: #eef4fa; padding: 11px; border-radius: 10px; font: inherit; }
+select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cast-actions { display: flex; gap: 8px; }
+.cast-actions button { flex: 1; }
+.remote-panel { margin-top: 18px; border: 1px solid #3a695f; padding: 16px; border-radius: 12px; background: #12282c; }
+.remote-panel[hidden] { display: none; }
+.remote-panel h3 { margin: 0; font-size: 17px; }
+.remote-panel label { font-size: 13px; color: var(--muted); }
+.remote-panel > label { display: block; margin-top: 16px; }
+.remote-panel input[type=range] { width: 100%; accent-color: var(--accent); padding: 0; height: 32px; }
+.remote-actions { display: flex; gap: 8px; margin: 6px 0 16px; }
+.remote-actions button { flex: 1; }
+.volume-row { display: flex; align-items: center; gap: 8px; }
+.volume-row label { white-space: nowrap; }
+.volume-row input { min-width: 40px; flex: 1; }
+.volume-row button { padding: 9px 12px; }
+@media (max-width: 390px) { .device { padding: 8px 5px; font-size: 14px; } .cast-actions { flex-direction: column; gap: 0; } }
