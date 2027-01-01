@@ -1,0 +1,4 @@
+/.cpcache/
+/target/
+/public/app.js
+/.DS_Store

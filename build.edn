@@ -1,0 +1,8 @@
+{:main tablet-to-tv.core
+ :output-to "public/app.js"
+ :output-dir "target/client"
+ :optimizations :simple
+ :browser-repl false
+ :aot-cache false
+ :pretty-print false
+ :source-map false}
