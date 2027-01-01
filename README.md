@@ -1,4 +1,4 @@
-# Tablet to TV
+# TabletToTv
 
 A small ClojureScript web app for tablets and laptops, with the official Google Cast Web Sender SDK, browser-native video casting, and screen-mirroring guidance. It does **not** require an app on the TV, a server during playback, or a particular TV brand. Roku does not offer a general-purpose web browser, so the app relies on compatible receiver features already provided by the TV.
 
@@ -19,9 +19,13 @@ ipconfig getifaddr en0
 
 This HTTP setup is for local testing. Google Cast Web Sender needs a secure context: `http://localhost:8787` is a development exception on the Mac, but an ordinary LAN IP over HTTP is not. For Google Cast on a tablet, host the built app at an HTTPS URL. No movie traffic is proxied through the Mac by the app.
 
-## Travel without a Mac
+## Travel without a Mac — GitHub Pages
 
-Build once and publish the contents of `public/` to a static HTTPS host. Open that URL on the tablet; on supported browsers you can add it to the home screen. The UI can be cached offline, although internet video and receiver discovery still require their respective network connections. No special backend or TV-side installation is needed. A PWA does not acquire native mirroring permissions.
+This project includes a ready-to-publish `docs/` folder, used as the GitHub Pages publishing source. Run `zsh scripts/build-pages.sh` after code changes to compile, run the smoke tests, and copy the app to `docs/` (including `docs/app.js` and `.nojekyll`). The `public/` directory is the editable HTML/CSS/service-worker source plus local compiled JavaScript; `docs/` is the generated deployment copy. Do not edit `docs/` directly.
+
+To publish from `main` for the first time, commit and push the generated files, then use Settings → Pages → Deploy from a branch → `main` → `/docs`. With GitHub Free the repository must be public, so do not make a private repository public unless you accept that its contents and commit history will become public. Alternatively, publish only the generated static files in a separate public repository. See https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.
+
+Once Pages is enabled for a repository named `TabletToTv`, the expected project URL is `https://<your-github-username>.github.io/TabletToTv/`. If using another static HTTPS host, publish the contents of `docs/`. Open that URL on the tablet; on supported browsers you can add it to the home screen. The UI can be cached offline, although internet video and receiver discovery still require their respective network connections. No special backend or TV-side installation is needed. A PWA does not acquire native mirroring permissions.
 
 ## Two workflows
 
@@ -57,6 +61,8 @@ Hotel Wi-Fi may isolate devices. Do not expose a local server to the internet, a
 - `public/index.html`, `public/styles.css` — tablet interface.
 - `public/manifest.webmanifest`, `public/sw.js` — static app metadata and offline shell caching.
 - `build.edn`, `deps.edn` — ClojureScript build configuration.
+- `scripts/build-pages.sh` — compile, test, and prepare the static GitHub Pages deployment.
+- `docs/` — generated deployable site (including compiled JS).
 
 ## Smoke tests
 

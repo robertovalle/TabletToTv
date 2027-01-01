@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>TabletToTv</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="logo" aria-hidden="true"><span></span><i></i></div>
+      <div><h1>TabletToTv</h1><p>Watch on the big screen.</p></div>
+    </header>
+    <section class="card" aria-labelledby="cast-heading">
+      <div class="section-heading"><h2 id="cast-heading">Cast a video</h2><span class="tag" id="capability">Checking browser</span></div>
+      <p class="muted">Load a direct video link, then choose AirPlay or Chromecast.</p>
+      <form id="media-form" class="url-form">
+        <label for="media-url">Video URL</label>
+        <div class="input-row"><input id="media-url" type="url" inputmode="url" placeholder="https://…/video.mp4" required autocapitalize="none" spellcheck="false"><button type="submit" class="primary">Load</button></div>
+        <label for="media-type" class="format-label">Video format</label>
+        <select id="media-type"><option value="auto">Automatic</option><option value="video/mp4">MP4 / H.264</option><option value="application/x-mpegURL">HLS (.m3u8)</option><option value="application/dash+xml">MPEG-DASH (.mpd)</option><option value="video/webm">WebM</option></select>
+      </form>
+      <div class="video-wrap">
+        <video id="video" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" aria-label="Video player"></video>
+      </div>
+      <div class="cast-actions">
+        <button id="google-cast" class="primary cast" disabled>Chromecast</button>
+        <button id="cast" class="secondary cast" disabled>AirPlay / native casting</button>
+      </div>
+      <p class="hint" id="google-status" aria-live="polite">Checking Google Cast support…</p>
+      <section id="remote-panel" class="remote-panel" hidden aria-label="Chromecast controls">
+        <div class="section-heading"><h3>TV playback</h3><span id="remote-state" class="tag">Connected</span></div>
+        <label for="remote-seek" id="remote-time">0:00 / 0:00</label>
+        <input type="range" id="remote-seek" min="0" max="100" value="0" step="1" disabled aria-label="Seek TV playback">
+        <div class="remote-actions"><button id="remote-back" class="secondary" disabled>−10s</button><button id="remote-play" class="primary" disabled>Play</button><button id="remote-forward" class="secondary" disabled>+10s</button></div>
+        <div class="volume-row"><label for="remote-volume">TV volume</label><input id="remote-volume" type="range" min="0" max="100" value="0" step="1" disabled><button id="remote-mute" class="secondary" disabled>Mute</button></div>
+        <button id="remote-disconnect" class="secondary cast">Disconnect TV</button>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite">Load a compatible video to begin.</p>
+      <p class="hint">Use video links you have permission to play. Compatibility depends on your browser, TV, and video format.</p>
+    </section>
+    <section class="card" aria-labelledby="mirror-heading">
+      <h2 id="mirror-heading">Mirror a website</h2>
+      <p class="muted">Open the website on your device. Then use its built-in casting or screen mirroring.</p>
+      <form id="site-form" class="url-form">
+        <label for="site-url">Website URL</label>
+        <div class="input-row"><input id="site-url" type="url" inputmode="url" placeholder="https://…" required autocapitalize="none" spellcheck="false"><button type="submit" class="secondary">Open website</button></div>
+      </form>
+      <div class="device-switch" role="group" aria-label="Source device">
+        <button id="ipad" class="device" type="button" aria-pressed="false">iPad</button>
+        <button id="android" class="device" type="button" aria-pressed="false">Android</button>
+        <button id="desktop" class="device" type="button" aria-pressed="false">Laptop</button>
+      </div>
+      <div class="steps" id="steps" aria-live="polite"></div>
+      <p class="hint">Screen or tab mirroring can show pop-ups. Start the movie and go full screen before connecting. The TV remote usually cannot control a mirrored browser.</p>
+    </section>
+    <details class="card help"><summary>Connecting in hotels and rentals</summary><ul>
+      <li>Connect both devices to the same Wi-Fi and enable AirPlay or screen mirroring on the TV if supported.</li>
+      <li>For Roku, look under Settings → System → Screen mirroring, or Settings → Apple AirPlay and HomeKit, on compatible models.</li>
+      <li>Some guest networks isolate devices, preventing discovery. Use an authorized private network or a wired display adapter if supported.</li>
+      <li>Disconnect from the TV after watching and avoid choosing “Always allow” on shared TVs.</li>
+    </ul></details>
+    <footer>TabletToTv</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
